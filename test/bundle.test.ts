@@ -16,12 +16,13 @@ describe('package manifest', () => {
     expect(pkg.dsh?.client?.platform).toBe('web')
     expect(pkg.dsh?.client?.inject).toContain('@deepseek-ai/dsh-client-ui-slots')
     expect(pkg.dsh?.client?.inject).toContain('@deepseek-ai/dsh-client-locale')
+    expect(pkg.dsh?.client?.inject).toContain('@deepseek-ai/dsh-client-ui-primitives')
     expect(pkg.exports?.['./client']).toBe('./client/client.js')
   })
 
   it('limits compatibility to the tested DSH line', () => {
     const engines = (pkg as { engines?: { dsh?: string } }).engines
-    expect(engines?.dsh).toBe('>=0.2.2-rc.5 <0.3.0')
+    expect(engines?.dsh).toBe('^0.4.0-rc.2')
   })
 })
 
@@ -35,7 +36,7 @@ describe('client bundle', () => {
 
   it('requires only base modules the frozen table provides', () => {
     const required = new Set(Array.from(client.matchAll(/require\("([^"]+)"\)/gu), (match) => match[1]))
-    expect(required).toEqual(new Set(['react', 'react/jsx-runtime', '@deepseek-ai/dsh-client-ui-primitives']))
+    expect(required).toEqual(new Set(['react', 'react/jsx-runtime', '@deepseek-ai/dsh-client-ui-primitives/client']))
     expect(client).not.toContain('require("node:')
   })
 })

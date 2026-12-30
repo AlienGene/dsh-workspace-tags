@@ -6,11 +6,11 @@
 
 | 项目 | 状态 |
 |---|---|
-| npm 包名 `dsh-workspace-tags` | **可用**（registry 返回 404，未被人占用） |
+| npm 包名 `dsh-workspace-tags` | **已发布**；当前 `latest` 为 0.4.0（适用于 DSH 0.2.2） |
 | 包是否可直接发布 | 是：`prepack` 会构建，`files` 包含 `lib/`、`client/`，已声明 `dsh.bundle` 和 `dsh-plugin` 关键词 |
-| 当前安装方式 | GitHub Release 附件（`dsh-workspace-tags.tgz`），无需本地构建 |
-| npm / 社区索引 | npm 0.3.2（仅适用于 DSH 0.2.1）；**0.4.0 已发布 GitHub Release，npm 0.4.0 待登录发布**；社区索引尚未收录 0.4.0 |
-| GitHub Release | **v0.4.0 已发布**（修复 DSH 0.2.2 浮层），附件由 CI 构建 |
+| 当前安装方式 | DSH 0.4 用 GitHub Release v0.5.0 附件；DSH 0.2.2 用 npm 0.4.0；DSH 0.2.1 用 npm 0.3.2 |
+| npm / 社区索引 | npm `latest` 为 0.4.0（DSH 0.2.2）；**0.5.0 尚未发布到 npm**，发布后社区索引通常约 6 小时收录 |
+| GitHub Release | **v0.5.0 已发布**（匹配 DSH 0.4.0-rc.2），附件由 CI 构建 |
 
 ## 一、DSH 插件市场是怎么工作的
 
@@ -50,19 +50,19 @@ npm publish --access public --cache /tmp/dsh-npm-cache
 
 > `--cache /tmp/dsh-npm-cache` 是为了绕开本机 `~/.npm` 的权限问题；首次可能需要 `npm login`。
 
-### Staged publishing：0.0.0-stage 是占位符，不是插件版本（已完成）
+### Staged publishing：0.0.0-stage 是占位符，不是插件版本（历史）
 
 2026-11-05 的 `npm publish` 进入了 npm 的 **staged publishing** 流程：新包先公开一个占位版本 `0.0.0-stage`，真正的 0.3.2 在 staged 区等待 maintainer 用 2FA 批准。**2026-11-05 02:53 UTC 已批准并发布 0.3.2**；`0.0.0-stage` 作为历史占位版本仍留在 registry，但 `latest` 是 0.3.2，正常安装不会拿到占位符。
 
-> 已发布：<https://www.npmjs.com/package/dsh-workspace-tags>（0.3.2）。
+> 之后发布的 0.4.0 已经公开。以后发布 0.5.0 时如果再次进入 staged 区，按下面的步骤核对并批准本次版本。
 
 - 占位符只有 2 个文件（stub），没有插件代码；**不要**把 npm 链接或市场索引指向它。
-- 批准前在 staged 区核对版本应为 **0.3.2**，并检查文件里包含 `lib/`、`client/`、`cordis.patch.yml`。
+- 批准前在 staged 区核对版本应为**本次要发布的版本**（例如 0.5.0），并检查文件里包含 `lib/`、`client/`、`cordis.patch.yml`。
 
 **用 npmjs.com 批准（推荐，不需要升级 CLI）**
 
 1. 登录 <https://www.npmjs.com>，打开 **Staged Packages** 标签（个人菜单或包页面里的 Staged 标签）。
-2. 找到 `dsh-workspace-tags`，核对 staged 版本为 `0.3.2`、文件为 0.3.2 的构建产物。
+2. 找到 `dsh-workspace-tags`，核对 staged 版本为本次要发布的版本、文件为该版本的构建产物。
 3. 点 **Approve**，输入当前 6 位 2FA 码。
 
 **用 CLI 批准**
@@ -87,10 +87,10 @@ npx npm@latest stage approve <stage-id>
 
 ```sh
 npm view dsh-workspace-tags version --cache /tmp/dsh-npm-cache
-# 应为 0.3.2
+# 应为本次发布的版本（当前 npm 最新为 0.4.0）
 ```
 
-REALOIYO 等社区索引通常会在下一次重建（约 6 小时）后收录 0.3.2。
+REALOIYO 等社区索引通常会在下一次重建（约 6 小时）后收录本次发布的版本。
 
 ### 2FA 阻塞排查（历史）
 
@@ -119,7 +119,7 @@ pnpm publish --access public --no-git-checks
 
 ```sh
 npm view dsh-workspace-tags version
-# 0.3.1
+# 应为本次发布的版本（当前 npm 最新为 0.4.0）
 ```
 
 ### 2. 社区自动索引
@@ -170,10 +170,10 @@ npm view dsh-workspace-tags version
       },
       "versions": [
         {
-          "version": "0.3.1",
+          "version": "0.5.0",
           "publishTimestamp": 1793750400,
           "source": { "type": "npm" },
-          "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0" }
+          "engines": { "dsh": "^0.4.0-rc.2" }
         }
       ]
     }
@@ -186,6 +186,7 @@ npm view dsh-workspace-tags version
 ```
 
 - 发布前用 `@deepseek-ai/dsh-plugin-market-index` 的 `parseMarketIndex` 校验（DSH 对整份索引严格校验，一条不合规就整份拒绝）。
+- 示例中的 npm 来源要求 0.5.0 已发布到 npm；尚未发布时请先使用 GitHub Release 附件，发布后再把该版本写进索引。
 - 自建索引的好处是完全可控；缺点是每个用户都要手动添加一次 URL，不会像 npm 社区索引那样自动覆盖。
 
 ## 四、推广清单
@@ -213,13 +214,12 @@ npm view dsh-workspace-tags version
 - DSH 升级后优先验证侧栏 DOM 选择器（见 `docs/COMPATIBILITY.md`）
 - 保持 `engines.dsh` 与当前 DSH 版本一致；索引里的 `engines.dsh` 必须与包内一致，否则市场判为不兼容
 
-## 五、npm 发布与社区索引状态（2026-11-27）
+## 五、npm 发布与社区索引状态（2026-12-30）
 
-- **0.4.0**：已发布 GitHub Release，修复 DSH 0.2.2-rc.5 下筛选/标注浮层不可用；npm 0.4.0 **尚未发布**，发布需要先 `npm login`（当前 shell 的 npm 认证为 401）。
-- npm：latest 仍是 0.3.2（仅适用于 DSH 0.2.1）。0.4.0 发布后，0.2.2 用户可 `dsh plugin --profile web add dsh-workspace-tags@0.4.0`。
-- 当前 0.2.2 安装方式：使用 v0.4.0 的 GitHub Release 附件，或本地 `dsh-workspace-tags-0.4.0.tgz`。
-- REALOIYO 索引：已检查完整索引（9,885 个插件），**暂未收录**；最近重建为 2026-11-05 04:52 UTC（npm 发布后约 2 小时，可能是 npm 搜索索引尚未跟上），下一次约 10:52 UTC（18:52 CST）。
-- dshmarket 目录：`dsh-plugin-catalog` 2026.1105.15517（04:41 UTC）暂未收录；该目录每天重建。
-- X：npm 回复已发，见 `docs/X-PROMOTION.md`。
+- **0.5.0**：已发布 GitHub Release，适配 DSH 0.4.0-rc.2（React 19 客户端、`/client` 包入口）；**npm 0.5.0 尚未发布**，desktop profile 当前使用本地 0.5.0 tarball。
+- **0.4.0**：已发布 npm，适用于 DSH 0.2.2-rc.5。
+- **0.3.2**：已发布 npm，适用于 DSH 0.2.1-rc.5。
+- 0.5.0 发布到 npm 后，可用 `dsh plugin --profile web add dsh-workspace-tags@0.5.0` 安装；社区索引通常在下一次重建（约 6 小时）后收录。
+- 索引收录情况以各索引页面为准；发布前核对索引中的版本和 `engines.dsh` 与包内一致。
 
 索引是第三方自动发现，不需要逐个提交；等下一次重建后再检查。如果长时间未收录，可改用自建索引（npm source）作为兜底。

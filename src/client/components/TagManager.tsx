@@ -7,7 +7,7 @@
  * @module dsh-workspace-tags/client/components/TagManager
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { Button, Input } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Input } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { TAG_PALETTE, nextPaletteColor, type Tag } from '../../protocol.ts'
 import { TrashGlyph } from './icons.tsx'
 import { nameErrorMessage } from './messages.ts'

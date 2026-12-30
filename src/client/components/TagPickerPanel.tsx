@@ -8,7 +8,7 @@
  * @module dsh-workspace-tags/client/components/TagPickerPanel
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Button, Input } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Input } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { PICKER_PALETTE, nextPickerColor, tagKey } from '../../protocol.ts'
 import { AnchorPanel } from './AnchorPanel.tsx'
 import { CheckGlyph } from './icons.tsx'

@@ -7,7 +7,7 @@ English | [中文](README.md)
 [![CI](https://github.com/AlienGene/dsh-workspace-tags/actions/workflows/ci.yml/badge.svg)](https://github.com/AlienGene/dsh-workspace-tags/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/dsh-workspace-tags)](https://www.npmjs.com/package/dsh-workspace-tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.5-4c6ef5)](docs/COMPATIBILITY.md)
+[![DSH](https://img.shields.io/badge/DSH-0.4.0--rc.2-4c6ef5)](docs/COMPATIBILITY.md)
 
 ![Workspace tags preview](assets/en/preview.png)
 
@@ -94,9 +94,9 @@ A **Tags** row is added above **More** in the sidebar panel list. It opens the t
 
 ## Install
 
-### From the GitHub release (recommended for 0.2.2)
+### From the GitHub release (recommended for DSH 0.4)
 
-The source is TypeScript. The v0.4.0 release tarball is built by CI and includes `lib/` and `client/`, so installing it needs no local build.
+The source is TypeScript. The v0.5.0 release tarball is built by CI and includes `lib/` and `client/`, so installing it needs no local build.
 
 ```sh
 # Web / CLI profile
@@ -114,17 +114,19 @@ Then reopen the app.
 
 ### From npm
 
-**0.4.0 is not on npm yet** (publishing needs an npm login); DSH 0.2.2 users should use the release tarball above. Users still on 0.2.1 can explicitly install 0.3.2:
+**0.5.0 is not on npm yet**; DSH 0.4 users should use the release tarball above. Once it is published, install `dsh-workspace-tags@0.5.0`. Published versions map to older DSH lines as follows:
 
 ```sh
+# DSH 0.2.2
+dsh plugin --profile web add dsh-workspace-tags@0.4.0
+
+# DSH 0.2.1
 dsh plugin --profile web add dsh-workspace-tags@0.3.2
 ```
 
-Once 0.4.0 is published, replace the version with `dsh-workspace-tags@0.4.0`.
-
 ### Plugin marketplace
 
-DSH’s plugin market is **index-based**: there is no built-in central store. The **Discover** tab reads index sources that each profile adds. The v0.4.0 release is on GitHub; npm 0.4.0 is not published yet. Community indexes that auto-discover npm packages with the `dsh-plugin` keyword and a `dsh.bundle` declaration (for example [REALOIYO’s DSH plugin index](https://realoiyo.github.io/dsh-plugin-market/index.json)) list it, typically within six hours.
+DSH’s plugin market is **index-based**: there is no built-in central store. The **Discover** tab reads index sources that each profile adds. The v0.5.0 release is on GitHub; npm currently has 0.4.0 for DSH 0.2.2, and 0.5.0 is not published to npm yet. Community indexes that auto-discover npm packages with the `dsh-plugin` keyword and a `dsh.bundle` declaration (for example [REALOIYO’s DSH plugin index](https://realoiyo.github.io/dsh-plugin-market/index.json)) typically list a release within six hours after it reaches npm.
 
 To browse it in DSH: **Plugins → Discover → Add index source**, paste the index URL, then install from the card. See [docs/MARKETPLACE.md](docs/MARKETPLACE.md) (Chinese) for the publication steps, index sources, and the promotion checklist.
 
@@ -153,7 +155,8 @@ dsh plugin --profile web add ./dsh-workspace-tags-<version>.tgz
 
 ## Compatibility
 
-- Built and verified against **DeepSeek Harness 0.2.2-rc.5**; `engines.dsh` is `>=0.2.2-rc.5 <0.3.0` (0.2.1 users should use 0.3.2)
+- Built and verified against **DeepSeek Harness 0.4.0-rc.2**; `engines.dsh` is `^0.4.0-rc.2` (accepts 0.4.x). Use 0.4.0 for DSH 0.2.2 and 0.3.2 for DSH 0.2.1; newer DSH lines are not verified yet
+- The client targets DSH 0.4's React 19 runtime and imports `@deepseek-ai/dsh-client-ui-slots/client` and `@deepseek-ai/dsh-client-ui-primitives/client`
 - The sidebar project row, header, and view menu currently expose no plugin slots, so the plugin augments the DOM for chips, buttons, the filter icon, and tag grouping; see [docs/DESIGN.md](docs/DESIGN.md)
 - If a DSH upgrade changes the sidebar structure, usually only [src/client/dom/selectors.ts](src/client/dom/selectors.ts) needs updating; see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)
 
@@ -189,11 +192,11 @@ test/                      Vitest
 - **Remove from group** only affects that group; projects that use the tag as a non-first tag elsewhere stay as they are
 - Collapse state, filters, and the grouping choice are not persisted across refreshes
 - Selecting **By tag** first switches the native grouping to **By workspace** and persists that native choice
-- End-to-end verification has only been done on 0.2.2-rc.5 (0.3.2 remains the 0.2.1 release)
+- End-to-end verification has only been done on DSH 0.4.0-rc.2; 0.4.0 (DSH 0.2.2) and 0.3.2 (DSH 0.2.1) are earlier verified releases
 
 ## Marketplace and promotion
 
-- The npm package name `dsh-workspace-tags` is available; the package is publish-ready (English description, keywords, `dsh.bundle`, `prepack` build)
+- The npm package `dsh-workspace-tags` is published. `0.4.0` is the latest npm release (DSH 0.2.2); `0.5.0` is available from the GitHub release for DSH 0.4 and is pending npm publication
 - The recommended route is npm publication plus community indexes that discover npm packages; the detailed steps live in [docs/MARKETPLACE.md](docs/MARKETPLACE.md)
 - A self-hosted index is possible if you prefer not to publish to npm, but users must add its URL manually
 - Suggested GitHub topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `dsh-bundle`, `plugin-market`, `workspace`, `tags`, `sidebar`, `typescript`

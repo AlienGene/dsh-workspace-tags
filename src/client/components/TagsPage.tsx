@@ -7,7 +7,7 @@
  * @module dsh-workspace-tags/client/components/TagsPage
  */
 import type { ReactNode } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { TagManager } from './TagManager.tsx'
 import type { TagsPageProps } from './contract.ts'
 

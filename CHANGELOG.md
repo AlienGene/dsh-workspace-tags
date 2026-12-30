@@ -2,6 +2,18 @@
 
 本项目的所有重要变更都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.5.0] - 2026-12-30
+
+### 变更
+
+- 适配 DSH 0.4.0-rc.2：客户端改用 `@deepseek-ai/dsh-client-ui-slots/client` 与 `@deepseek-ai/dsh-client-ui-primitives/client` 入口；primitives 加入 `dsh.client.inject`；开发依赖对齐 0.4.0-rc.2 和 cordis 4.3。
+- 客户端按 React 19.3 构建：图标返回类型改为 `ReactNode`，不再依赖全局 `JSX` 命名空间。
+- `engines.dsh` 调整为 `^0.4.0-rc.2`（接受 0.4.x）。DSH 0.2.2 继续使用 0.4.0，DSH 0.2.1 使用 0.3.2。
+
+### 验证
+
+- 在 DSH 0.4.0-rc.2 上完整 E2E 通过：芯片、标签页、筛选/标注浮层、按标签分组/折叠、取消确认和视图菜单，控制台无错误；侧栏选择器无需修改。
+
 ## [0.4.0] - 2026-11-27
 
 ### 修复

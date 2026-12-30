@@ -8,7 +8,7 @@
  * @module dsh-workspace-tags/client/components/GroupClearDialog
  */
 import type { ReactNode } from 'react'
-import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { ClientTagSnapshot } from '../store.ts'
 import type { Translate } from '../types.ts'
 

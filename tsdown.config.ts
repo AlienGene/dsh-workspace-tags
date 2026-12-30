@@ -6,7 +6,7 @@ const CLIENT_ID = 'dsh-workspace-tags'
  * Baseline module-table entries this bundle may require at runtime. Everything
  * else inlines: a require the shell's frozen table cannot answer throws.
  */
-const CLIENT_EXTERNALS = ['react', 'react/jsx-runtime', '@deepseek-ai/dsh-client-ui-primitives']
+const CLIENT_EXTERNALS = ['react', 'react/jsx-runtime', '@deepseek-ai/dsh-client-ui-primitives/client']
 
 export default defineConfig([
   {

@@ -13,7 +13,7 @@
  * @module dsh-workspace-tags/client/components/AnchorPanel
  */
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
-import { MenuSurface } from '@deepseek-ai/dsh-client-ui-primitives'
+import { MenuSurface } from '@deepseek-ai/dsh-client-ui-primitives/client'
 
 /** CSS anchor name shared by the one open filter/picker panel. */
 const ANCHOR_NAME = '--dshwt-panel-anchor'

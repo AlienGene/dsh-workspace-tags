@@ -8,7 +8,7 @@
  * @module dsh-workspace-tags/client/components/TagFilterPanel
  */
 import type { CSSProperties, ReactNode } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { AnchorPanel } from './AnchorPanel.tsx'
 import { CheckGlyph } from './icons.tsx'
 import type { ClientTagSnapshot } from '../store.ts'

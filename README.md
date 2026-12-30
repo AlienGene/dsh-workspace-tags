@@ -7,7 +7,7 @@
 [![CI](https://github.com/AlienGene/dsh-workspace-tags/actions/workflows/ci.yml/badge.svg)](https://github.com/AlienGene/dsh-workspace-tags/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/dsh-workspace-tags)](https://www.npmjs.com/package/dsh-workspace-tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.5-4c6ef5)](docs/COMPATIBILITY.md)
+[![DSH](https://img.shields.io/badge/DSH-0.4.0--rc.2-4c6ef5)](docs/COMPATIBILITY.md)
 
 ![工作区标签预览](assets/preview.png)
 
@@ -92,9 +92,9 @@ DeepSeek Harness 的工作区列表按项目名排列。项目一多，就很难
 
 ## 安装
 
-### 从 GitHub Release 安装（0.2.2 当前推荐）
+### 从 GitHub Release 安装（DSH 0.4 当前推荐）
 
-源码全部为 TypeScript；v0.4.0 Release 附件由 CI 构建（内含 `lib/`、`client/`），安装不需要本地构建。
+源码全部为 TypeScript；v0.5.0 Release 附件由 CI 构建（内含 `lib/`、`client/`），安装不需要本地构建。
 
 ```sh
 # Web / CLI profile
@@ -112,17 +112,19 @@ dsh plugin --profile web add https://github.com/AlienGene/dsh-workspace-tags/rel
 
 ### 从 npm 安装
 
-npm 上的 **0.4.0 尚未发布**（发布需要 npm 登录）；0.2.2 用户请先用上面的 Release 附件。仍停留在 0.2.1 的用户可显式安装 0.3.2：
+npm 上 **0.5.0 尚未发布**；DSH 0.4 用户请先用上面的 Release 附件，发布后可改用 `dsh-workspace-tags@0.5.0`。已发布版本与 DSH 的对应关系：
 
 ```sh
+# DSH 0.2.2
+dsh plugin --profile web add dsh-workspace-tags@0.4.0
+
+# DSH 0.2.1
 dsh plugin --profile web add dsh-workspace-tags@0.3.2
 ```
 
-0.4.0 发布后把版本换成 `dsh-workspace-tags@0.4.0` 即可。
-
 ### 插件市场
 
-DSH 的插件市场是**索引源**模式，没有内置的中央商店。v0.4.0 已发布到 GitHub Release；npm 0.4.0 尚未发布，社区自动索引（关键词 `dsh-plugin` + `dsh.bundle`）会在 npm 0.4.0 发布后约 6 小时内收录，例如 [REALOIYO 的 DSH 插件索引](https://realoiyo.github.io/dsh-plugin-market/index.json)。在 DSH 的 **插件 → 发现 → 添加索引源** 粘贴对应 URL 即可浏览和安装。
+DSH 的插件市场是**索引源**模式，没有内置的中央商店。v0.5.0 已发布到 GitHub Release；npm 上最新的是适用于 DSH 0.2.2 的 0.4.0，0.5.0 发布到 npm 后，社区自动索引（关键词 `dsh-plugin` + `dsh.bundle`）通常会在约 6 小时内收录，例如 [REALOIYO 的 DSH 插件索引](https://realoiyo.github.io/dsh-plugin-market/index.json)。在 DSH 的 **插件 → 发现 → 添加索引源** 粘贴对应 URL 即可浏览和安装。
 
 发布步骤、社区索引、推广清单详见 [docs/MARKETPLACE.md](docs/MARKETPLACE.md)。
 
@@ -151,7 +153,8 @@ dsh plugin --profile web add ./dsh-workspace-tags-<version>.tgz
 
 ## 兼容性
 
-- 面向 **DeepSeek Harness 0.2.2-rc.5** 开发并验证，`engines.dsh` 限定 `>=0.2.2-rc.5 <0.3.0`（0.2.1 用户请使用 0.3.2）
+- 面向 **DeepSeek Harness 0.4.0-rc.2** 开发并验证，`engines.dsh` 为 `^0.4.0-rc.2`（接受 0.4.x）。DSH 0.2.2 请使用 0.4.0，0.2.1 请使用 0.3.2；更高版本暂未验证
+- 客户端按 DSH 0.4 的 React 19 运行时构建，并使用 `@deepseek-ai/dsh-client-ui-slots/client`、`@deepseek-ai/dsh-client-ui-primitives/client` 入口
 - 侧栏项目行、区头、视图菜单目前没有插件扩展点，插件通过 DOM 注入实现芯片、按钮、筛选图标和按标签重排；详见 [docs/DESIGN.md](docs/DESIGN.md)
 - 如果 DSH 升级后侧栏结构变化，通常只需要更新 [src/client/dom/selectors.ts](src/client/dom/selectors.ts)，见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)
 
@@ -187,11 +190,11 @@ test/                      Vitest
 - **取消分组标签**只影响该组项目；若同一标签在其它分组里作为非首标签使用，那些项目保持原样
 - 折叠状态、筛选与分组选择不跨刷新保存
 - 选择「按标签」会先把原生分组切到「按工作区」，并持久化这个原生选择
-- 仅在 0.2.2-rc.5 上做过端到端验证（0.2.1 的 0.3.2 为历史版本）
+- 仅在 DSH 0.4.0-rc.2 上做过端到端验证；0.2.2 的 0.4.0 与 0.2.1 的 0.3.2 为历史验证版本
 
 ## English overview
 
-`dsh-workspace-tags` adds colored tags to DeepSeek Harness workspace projects: chips beside project names (colored dot + colored border), an inline picker that turns typed text into a tag, a multi-select filter in the workspace header, a “By tag” grouping option in the view menu, and a dedicated Tags page above the sidebar’s More row. Tags are stored locally in `~/.dsh/storages/dsh_tags.json` through the authenticated `/api` route. Tested with DSH 0.2.2-rc.5. Source is TypeScript; each release ships a prebuilt tarball (`lib/` + `client/`), so installs need no local build.
+`dsh-workspace-tags` adds colored tags to DeepSeek Harness workspace projects: chips beside project names (colored dot + colored border), an inline picker that turns typed text into a tag, a multi-select filter in the workspace header, a “By tag” grouping option in the view menu, and a dedicated Tags page above the sidebar’s More row. Tags are stored locally in `~/.dsh/storages/dsh_tags.json` through the authenticated `/api` route. Tested with DSH 0.4.0-rc.2. Source is TypeScript; each release ships a prebuilt tarball (`lib/` + `client/`), so installs need no local build.
 
 ## License
 

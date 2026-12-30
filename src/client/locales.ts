@@ -6,7 +6,7 @@
  *
  * @module dsh-workspace-tags/client/locales
  */
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** Locale namespace owned by this plugin. */
 export const NS = 'workspaceTags'
@@ -124,7 +124,7 @@ export const en: Record<WorkspaceTagsKey, string> = {
   'overlay.label': 'Workspace tags',
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     workspaceTags: WorkspaceTagsKey
   }

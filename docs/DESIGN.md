@@ -2,7 +2,7 @@
 
 ## 为什么需要 DOM 增强
 
-DeepSeek Harness 0.2.2-rc.5 的左侧栏工作区浏览区（`sidebar.workspaces`）由 `ui-workspace` **独占**渲染，并且只声明了五个子 slot：
+DeepSeek Harness 0.4.0-rc.2 的左侧栏工作区浏览区（`sidebar.workspaces`）由 `ui-workspace` **独占**渲染，并且只声明了五个子 slot：
 
 - `sidebar.workspaces.directoryFlow`
 - `sidebar.workspaces.session.menu.item`
