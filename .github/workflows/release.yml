@@ -62,4 +62,4 @@ jobs:
               plugin --profile desktop add https://github.com/AlienGene/dsh-workspace-tags/releases/latest/download/dsh-workspace-tags.tgz
             ```
 
-            已针对 DeepSeek Harness `0.2.1-rc.5` 验证。源码全部为 TypeScript；该附件由 CI 构建并包含 `lib/`、`client/`，安装时不需要本地构建。
+            已针对 DeepSeek Harness `0.4.0-rc.2` 验证（`engines.dsh: ^0.4.0-rc.2`，接受 0.4.x）。DSH 0.2.2 请安装插件 0.4.0，DSH 0.2.1 请安装 0.3.2。源码全部为 TypeScript；该附件由 CI 构建并包含 `lib/`、`client/`，安装时不需要本地构建。
